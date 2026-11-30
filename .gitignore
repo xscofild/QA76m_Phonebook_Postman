@@ -1,0 +1,4 @@
+private-environment.json
+.env
+reports/
+newman.xml

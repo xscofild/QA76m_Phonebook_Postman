@@ -1,0 +1,48 @@
+{
+  "name": "Phonebook QA (template)",
+  "values": [
+    {
+      "key": "URL",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "API_EMAIL",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "API_PASSWORD",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "qa_contact_email",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "MAX_RESPONSE_MS",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
