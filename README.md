@@ -1,114 +1,40 @@
-# 📬 QA76m_Phonebook_Postman
+# Phonebook REST API — Postman QA portfolio
 
-API test automation for the **Phonebook REST API** using **Postman**, **Newman**, and **GitHub Actions CI/CD**.
+Training project demonstrating API test design, request chaining and automated execution with Postman.
 
-> Data-driven API testing with automated execution on every push.
+## Coverage
 
----
+The exported collection contains **21 requests** and **29 explicit `pm.test(...)` calls** (static counts, not a passing test-run result).
 
-## 🎯 What's Covered
-
-| Endpoint | Tests |
+| Area | Scenarios |
 |---|---|
-| `POST /v1/user/login/usernamepassword` | Login (positive + negative scenarios) |
-| `GET /v1/contacts` | Get all contacts (authenticated) |
-| `POST /v1/contacts` | Add contact (positive + validation errors) |
-| `DELETE /v1/contacts/{id}` | Delete contact by ID |
+| Authentication | Valid login, wrong password/email, empty or malformed body, incorrect path |
+| Contacts | Read, create, modify and delete |
+| Negative testing | Missing or invalid token, invalid email, malformed body, incorrect paths and IDs |
 
-Tests include status code checks, response body validation, JSON schema assertions, and chained requests (login → use token → call protected endpoint).
+Requests use environment variables `URL`, `token` and `id`. The collection includes response assertions and environment-variable chaining.
 
----
+## Repository
 
-## 🧰 Tech Stack
+- `Postman Collections/collection.json.json`: exported collection.
+- `.github/workflows/main.yml`: Windows-based GitHub Actions workflow using the **Postman CLI** and a GitHub Actions secret.
+- The current workflow references cloud collection and environment IDs; it is not a self-contained offline pipeline.
 
-- **Postman** — collection design, test scripting (`pm.test`, `pm.expect`)
-- **Postman CLI** — CI execution
-- **GitHub Actions** — CI/CD trigger on push
-- **JavaScript** — Postman test scripts (Chai-style assertions)
+## Run locally
 
----
+1. Import the collection into Postman.
+2. Create a private environment with the authorized training API base URL (`URL`).
+3. Review authentication requests and replace embedded sample credentials with your own dedicated test account. Do not use production credentials or real customer data.
+4. Initialize `token` and `id` as empty environment variables and review how requests populate them.
+5. Run the collection against an environment you are authorized to test.
 
-## 🏗️ Project Structure
+## Current limitations
 
-```
-.
-├── Postman Collections/
-│   └── collection.json.json        # Exported Postman collection with all tests
-├── .github/
-│   └── workflows/
-│       └── main.yml                 # GitHub Actions CI pipeline
-└── README.md
-```
+- The target is an external training API; availability and test data are not guaranteed.
+- Authentication inputs need to be externalized into private variables before routine use.
+- The latest passing execution has not been independently verified in this review.
+- JSON Schema assertions, data-driven iteration files, a portable environment template and an exported CI report are planned improvements, not completed features.
 
----
+## Author
 
-## 🔄 CI/CD Pipeline
-
-The workflow (`.github/workflows/main.yml`) runs on **every push**:
-
-1. Checks out the repository
-2. Installs Postman CLI
-3. Authenticates with Postman API key (stored in GitHub Secrets)
-4. Executes the collection with the linked environment
-
-```yaml
-on: push
-
-jobs:
-  automated-api-tests:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Postman CLI
-        run: powershell.exe ...
-      - name: Login to Postman CLI
-        run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
-      - name: Run API tests
-        run: postman collection run "{collection_id}" -e "{environment_id}"
-```
-
-### Setup for your fork
-1. Add `POSTMAN_API_KEY` to **Settings → Secrets and variables → Actions**
-2. Replace collection/environment IDs in `main.yml` with your own
-3. Push — workflow runs automatically
-
----
-
-## 🔑 Key Patterns
-
-- **Data-driven tests** — Postman iterations with CSV/JSON data files
-- **Token chaining** — login response → save JWT to environment variable → reuse in subsequent requests
-- **Negative scenarios** — wrong credentials, missing fields, invalid IDs
-- **Schema validation** — `pm.response.to.have.jsonSchema(...)` for response contract checks
-
----
-
-## 🚀 How to Run Locally
-
-### Option 1: Postman GUI
-1. Import `Postman Collections/collection.json.json` into Postman
-2. Set up the environment (baseUrl, credentials)
-3. Click **Run collection**
-
-### Option 2: Newman CLI
-```bash
-npm install -g newman
-newman run "Postman Collections/collection.json.json" \
-       -e environment.json \
-       --reporters cli,html \
-       --reporter-html-export report.html
-```
-
----
-
-## 📝 Notes
-
-- Backend: **Telran Phonebook training API** (Heroku-hosted Spring Boot).
-- The CI workflow uses `windows-latest` — for faster/cheaper builds, switching to `ubuntu-latest` is recommended in a future iteration.
-
----
-
-## 🎓 Author
-
-**Serdar Kerimov** — [github.com/xscofild](https://github.com/xscofild) · [LinkedIn](https://www.linkedin.com/in/serdarkerimov/)
-QA Engineer | Java · Selenium · REST Assured · SQL
+**Serdar Kerimov** — [GitHub](https://github.com/xscofild) · [LinkedIn](https://www.linkedin.com/in/serdarkerimov/)
